@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnFlow Enhanced MVP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Cursor Tracker -->
+<div id="cursor-tracker"></div>
+
+<!-- Authentication Modal -->
+<div id="auth-modal" class="modal">
+  <div class="modal-content">
+    <h2>Sign In / Register</h2>
+    <form id="auth-form">
+      <input type="email" id="auth-email" placeholder="Email" required>
+      <input type="password" id="auth-password" placeholder="Password" required>
+      <p id="auth-error" class="error-msg hidden"></p>
+      <button type="submit">Sign In / Register</button>
+    </form>
+  </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+  <header>
+    <h1>LearnFlow</h1>
+    <div class="header-right">
+      <span id="auth-status">Not Signed In</span>
+      <span id="user-id-display" class="hidden"></span>
+      <button id="sign-out-btn" class="hidden">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Search Courses -->
+  <div class="search-container">
+    <input type="text" id="search-courses" placeholder="Search Courses...">
+  </div>
+
+  <!-- Add Course Section -->
+  <section id="course-form-section" class="hidden">
+    <h2>Create New Course</h2>
+    <form id="course-form">
+      <input type="text" id="course-title" placeholder="Course Title" required>
+      <textarea id="course-description" placeholder="Description" required></textarea>
+      <textarea id="lesson-content" placeholder="First Lesson Content" required></textarea>
+      <div class="quiz-section">
+        <h3>Quizzes for this Lesson (optional)</h3>
+        <div class="quiz-inputs">
+          <input type="text" class="quiz-question" placeholder="Question">
+          <input type="text" class="quiz-options" placeholder="Options (comma separated)">
+          <input type="text" class="quiz-answer" placeholder="Correct Option">
+        </div>
+        <button type="button" id="add-quiz-btn">Add Another Question</button>
+      </div>
+      <p id="form-error" class="error-msg hidden"></p>
+      <button type="submit">Publish Course</button>
+    </form>
+  </section>
+
+  <!-- Courses List -->
+  <section id="courses-section">
+    <div class="courses-header">
+      <h2>Available Courses</h2>
+      <button id="add-course-toggle" class="hidden">Add Course</button>
+    </div>
+    <input type="text" id="course-search" placeholder="Search courses...">
+    <div id="courses-list"></div>
+    <p id="no-courses-message" class="hidden">No courses available yet.</p>
+  </section>
+</div>
+
+<!-- Lesson Modal -->
+<div id="lesson-modal" class="modal hidden">
+  <div class="modal-content lesson-modal">
+    <div class="lesson-header">
+      <h3 id="modal-course-title"></h3>
+      <button id="close-modal">✖</button>
+    </div>
+    <div id="modal-lesson-content"></div>
+    <div class="lesson-controls">
+      <button id="prev-lesson-btn">Previous</button>
+      <button id="next-lesson-btn">Next / Quiz</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quiz Modal -->
+<div id="quiz-modal" class="modal hidden">
+  <div class="modal-content quiz-modal">
+    <div class="quiz-header">
+      <h3 id="quiz-title"></h3>
+      <button id="close-quiz-modal">✖</button>
+    </div>
+    <div id="quiz-questions"></div>
+    <div class="quiz-controls">
+      <button id="submit-quiz">Submit Quiz</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
